@@ -1,58 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap');
+
 * {
     margin: 0;
     padding: 0;
-}
-
-.cabecalho {
-    padding: 15px 25px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #7e3e1c;
-}
-
-.cartao {
-    width: 260px;
-    height: 200px;
-}
-
-.cartao-imagem {
-    width: 100%;
+    box-sizing: border-box;
 }
 
 body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    background-color: #f5f2f2;
+    background: radial-gradient(circle at center, #0a1128 0%, #000000 100%);
+    color: #00f0ff;
+    font-family: 'Share Tech Mono', monospace;
 }
 
+/* --- CABEÇALHO STYLE PS2 --- */
+.cabecalho {
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(5, 5, 15, 0.9);
+    border-bottom: 2px solid #00f0ff;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+}
+
+.logo-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.ps2-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 3px;
+    text-shadow: 0 0 8px #00f0ff, 0 0 15px #00f0ff;
+}
+
+.ps2-subtext {
+    font-size: 10px;
+    color: #00f0ff;
+    letter-spacing: 5px;
+}
+
+.cabecalho-link {
+    color: #8a99ad;
+    text-decoration: none;
+    font-size: 16px;
+    margin-left: 20px;
+    padding: 5px 10px;
+    transition: all 0.3s;
+    border: 1px solid transparent;
+}
+
+.cabecalho-link:hover, .cabecalho-link.ativo {
+    color: #ffffff;
+    border-color: #00f0ff;
+    background: rgba(0, 240, 255, 0.1);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+}
+
+/* --- PRINCIPAL --- */
 main {
     flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
+    padding: 40px 20px;
 }
 
-.cabecalho-link {
-    color: #fff;
-    text-decoration: none;
+h2 {
+    color: #ffffff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 5px #00f0ff;
 }
 
-h1 {
-    color: #fff;
-    font-size: 24px;
+.grade-produtos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
 }
 
-footer {
-    background-color: #7e3e1c;
-    padding: 15px 25px;
-    color: #fff;
+/* --- CARDS COM INTERAÇÃO --- */
+.cartao {
+    width: 240px;
+    height: 320px;
+    perspective: 1000px;
 }
 
 .cartao-interno {
     position: relative;
-    transition: transform 0.8s;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     transform-style: preserve-3d;
 }
 
@@ -62,16 +109,104 @@ footer {
 
 .cartao-frente, .cartao-verso {
     position: absolute;
-    border-radius: 12px;
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
     backface-visibility: hidden;
+    background: #050a14;
+    border: 1px solid #1a365d;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
 }
 
+.cartao:hover .cartao-frente,
+.cartao:hover .cartao-verso {
+    border-color: #00f0ff;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+}
+
+/* Frente do Card */
+.cartao-imagem {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    filter: brightness(0.9);
+}
+
+.cartao-info {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+}
+
+.cartao-info h3 {
+    color: #fff;
+    font-size: 16px;
+}
+
+.categoria {
+    font-size: 12px;
+    color: #00f0ff;
+}
+
+/* Verso do Card */
 .cartao-verso {
     transform: rotateY(180deg);
+    padding: 20px;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(180deg, #050a14 0%, #0a1b3a 100%);
 }
 
-section {
-    display: flex;
-    gap: 16px;
+.cartao-verso h3 {
+    color: #fff;
+    font-size: 18px;
+    border-bottom: 1px solid #00f0ff;
+    padding-bottom: 5px;
+    width: 100%;
+}
+
+.descricao {
+    font-size: 13px;
+    color: #a0aec0;
+}
+
+.preco {
+    font-size: 20px;
+    color: #00ff66;
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(0, 255, 102, 0.5);
+}
+
+.botao-comprar {
+    background: transparent;
+    border: 1px solid #00f0ff;
+    color: #00f0ff;
+    padding: 8px 20px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+.botao-comprar:hover {
+    background: #00f0ff;
+    color: #000;
+    box-shadow: 0 0 10px #00f0ff;
+}
+
+/* --- RODAPÉ --- */
+footer {
+    background: #02050a;
+    padding: 15px 25px;
+    color: #4a5568;
+    text-align: center;
+    font-size: 12px;
+    border-top: 1px solid #1a202c;
 }
