@@ -1,212 +1,58 @@
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap');
+/* --- ESTILOS ADICIONADOS PARA OS FLASHCARDS DE NOTÍCIAS --- */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+.grade-noticias {
+    margin-bottom: 40px;
 }
 
-body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    background: radial-gradient(circle at center, #0a1128 0%, #000000 100%);
-    color: #00f0ff;
-    font-family: 'Share Tech Mono', monospace;
-}
-
-/* --- CABEÇALHO STYLE PS2 --- */
-.cabecalho {
-    padding: 20px 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(5, 5, 15, 0.9);
-    border-bottom: 2px solid #00f0ff;
-    box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
-}
-
-.logo-container {
-    display: flex;
-    flex-direction: column;
-}
-
-.ps2-logo {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 28px;
-    font-weight: 700;
-    color: #fff;
-    letter-spacing: 3px;
-    text-shadow: 0 0 8px #00f0ff, 0 0 15px #00f0ff;
-}
-
-.ps2-subtext {
+/* Tags de identificação na frente dos flashcards */
+.tag-noticia {
+    display: inline-block;
     font-size: 10px;
-    color: #00f0ff;
-    letter-spacing: 5px;
-}
-
-.cabecalho-link {
-    color: #8a99ad;
-    text-decoration: none;
-    font-size: 16px;
-    margin-left: 20px;
-    padding: 5px 10px;
-    transition: all 0.3s;
-    border: 1px solid transparent;
-}
-
-.cabecalho-link:hover, .cabecalho-link.ativo {
-    color: #ffffff;
-    border-color: #00f0ff;
-    background: rgba(0, 240, 255, 0.1);
-    box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
-}
-
-/* --- PRINCIPAL --- */
-main {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 40px 20px;
-}
-
-h2 {
-    color: #ffffff;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 18px;
-    margin-bottom: 30px;
-    letter-spacing: 2px;
-    text-shadow: 0 0 5px #00f0ff;
-}
-
-.grade-produtos {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 30px;
-    justify-content: center;
-}
-
-/* --- CARDS COM INTERAÇÃO --- */
-.cartao {
-    width: 240px;
-    height: 320px;
-    perspective: 1000px;
-}
-
-.cartao-interno {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    transform-style: preserve-3d;
-}
-
-.cartao:hover .cartao-interno {
-    transform: rotateY(180deg);
-}
-
-.cartao-frente, .cartao-verso {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    border-radius: 4px;
-    backface-visibility: hidden;
-    background: #050a14;
-    border: 1px solid #1a365d;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
-
-.cartao:hover .cartao-frente,
-.cartao:hover .cartao-verso {
-    border-color: #00f0ff;
-    box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
-}
-
-/* Frente do Card */
-.cartao-imagem {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    filter: brightness(0.9);
-}
-
-.cartao-info {
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex: 1;
-}
-
-.cartao-info h3 {
-    color: #fff;
-    font-size: 16px;
-}
-
-.categoria {
-    font-size: 12px;
-    color: #00f0ff;
-}
-
-/* Verso do Card */
-.cartao-verso {
-    transform: rotateY(180deg);
-    padding: 20px;
-    justify-content: space-between;
-    align-items: center;
-    text-align: center;
-    background: linear-gradient(180deg, #050a14 0%, #0a1b3a 100%);
-}
-
-.cartao-verso h3 {
-    color: #fff;
-    font-size: 18px;
-    border-bottom: 1px solid #00f0ff;
-    padding-bottom: 5px;
-    width: 100%;
-}
-
-.descricao {
-    font-size: 13px;
-    color: #a0aec0;
-}
-
-.preco {
-    font-size: 20px;
-    color: #00ff66;
     font-weight: bold;
-    text-shadow: 0 0 5px rgba(0, 255, 102, 0.5);
+    padding: 2px 6px;
+    border-radius: 2px;
+    margin-bottom: 6px;
+    width: fit-content;
+    letter-spacing: 1px;
 }
 
-.botao-comprar {
-    background: transparent;
-    border: 1px solid #00f0ff;
-    color: #00f0ff;
-    padding: 8px 20px;
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 14px;
-    cursor: pointer;
-    transition: all 0.3s;
-    width: 100%;
+.tag-verdadeira {
+    background: rgba(0, 255, 102, 0.2);
+    color: #00ff66;
+    border: 1px solid #00ff66;
 }
 
-.botao-comprar:hover {
-    background: #00f0ff;
-    color: #000;
-    box-shadow: 0 0 10px #00f0ff;
+.tag-falsa {
+    background: rgba(255, 0, 85, 0.2);
+    color: #ff0055;
+    border: 1px solid #ff0055;
 }
 
-/* --- RODAPÉ --- */
-footer {
-    background: #02050a;
-    padding: 15px 25px;
-    color: #4a5568;
-    text-align: center;
+/* Estilo do verso das notícias */
+.noticia-verso {
+    background: linear-gradient(180deg, #090314 0%, #1a0022 100%);
+}
+
+.status {
     font-size: 12px;
-    border-top: 1px solid #1a202c;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-top: 10px;
+}
+
+.status-fato {
+    color: #00ff66;
+    text-shadow: 0 0 8px rgba(0, 255, 102, 0.6);
+}
+
+.status-falso {
+    color: #ff0055;
+    text-shadow: 0 0 8px rgba(255, 0, 85, 0.6);
+}
+
+/* Alteração visual ao passar o mouse em cards de notícia */
+.cartao-noticia:hover .cartao-frente,
+.cartao-noticia:hover .cartao-verso {
+    border-color: #ff00ff;
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.4);
 }
